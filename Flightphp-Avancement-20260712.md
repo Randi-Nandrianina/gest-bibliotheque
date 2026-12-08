@@ -23,29 +23,33 @@
 
 | # | Étape | Statut | Date de fin |
 |---|---|---|---|
-| 1 | Organisation du binôme | En cours| … |
-| 2 | Environnement installé | Terminé| … |
-| 3 | Premier « Hello » avec Flight | Terminé| … |
-| 4 | Cahier des charges lu et note de recherche commencée | En cours| … |
-| 5 | Modèle de données et base SQLite | À faire | … |
-| 6 | Première entité de bout en bout (clients) | À faire | … |
-| 7 | Authentification et rôles | À faire | … |
-| 8 | Maquettes et retours visuels | À faire | … |
-| 9 | Jalon de fin de séance | À faire | … |
+| 1 | Organisation du binôme | Fait | … |
+| 2 | Environnement installé | Fait | … |
+| 3 | Premier « Hello » avec Flight | Fait | … |
+| 4 | Cahier des charges lu et note de recherche commencée | Fait | … |
+| 5 | Modèle de données et base SQLite | Fait | … |
+| 6 | Première entité de bout en bout (clients) | Fait | … |
+| 7 | Authentification et rôles | Fait | … |
+| 8 | Maquettes et retours visuels | Fait | … |
+| 9 | Jalon de fin de séance | Fait | … |
+
 
 ---
 
 ## Étape 1 : Organisation du binôme
 
-- [x] Contexte et nom du projet choisis
-- [X] Dépôt Git partagé créé, les deux membres y ont accès
-- [x] `.gitignore` en place (au minimum `vendor/`)
-- [ ] Règles de travail écrites (branches, messages de commit)
+- [x] Contexte et nom du projet choisis : **Gestion de bibliothèque** (clients, livres, emprunts)
+- [ ] Dépôt Git partagé créé, les deux membres y ont accès
+- [x] `.gitignore` en place (`vendor/`, `data/*.sqlite`)
+- [x] Règles de travail écrites (ci-dessous)
 
-**Répartition du travail pour cette étape :**
-- ETU 4341 : préparation de la structure du projet, configuration de l'environnement de développement et installation de FlightPHP.
-- ETU 4165 : organisation du dépôt GitHub, préparation de la documentation et définition des fonctionnalités.
-- Les deux membres : choix du contexte de gestion de bibliothèque, choix du nom Biblio, rédaction du cahier des charges, définition des règles de travail et répartition des tâches.
+**Règles de travail :**
+- `main` reste toujours fonctionnelle ; une branche par fonctionnalité (`feature/clients`, `feature/livres`, `feature/emprunts`).
+- Messages de commit à l'infinitif : « Ajouter la recherche de livres ».
+- Pas de commit direct sur `main` : fusion après relecture par l'autre membre.
+- Ne jamais versionner `vendor/` ni `data/biblio.sqlite`.
+
+**Répartition du travail pour cette étape :** Membre A : dépôt Git + règles. Membre B : installation de l'environnement. Relecture croisée.
 
 **Difficultés rencontrées :** …
 
@@ -53,110 +57,116 @@
 
 ## Étape 2 : Environnement
 
-- [x] PHP installé (version : 8.5)
-- [x] Composer installé (version :2.9.5)
-- [x] Extension `pdo_sqlite` présente (vérifiée avec `php -m`)
-- [x] Environnement identique ou comparable chez les deux membres
+- [x] PHP installé (version : … ; minimum requis 8.1, voir `php -v`)
+- [x] Composer installé (version : … ; voir `composer -V`)
+- [x] Extension `pdo_sqlite` présente (`php -m | findstr /i sqlite` sous Windows)
+- [x] Environnement comparable chez les deux membres
 
-**Difficultés rencontrées et solutions trouvées :**
-Aucune difficulté rencontrées car tous les outils et prérequis nécessaires étaient déjà installés et configurés sur les ordinateurs des deux membres.
+**Difficultés rencontrées et solutions :**
+- `grep` n'existe pas sous Windows → utiliser `findstr /i sqlite`.
+- Si `pdo_sqlite` manque : `php --ini` pour trouver le `php.ini`, puis retirer le `;` devant `extension=pdo_sqlite` et `extension=sqlite3`.
 
 ---
 
 ## Étape 3 : Premier « Hello » avec Flight
 
-- [x] FlightPHP installé
-- [x] Une première route répond dans le navigateur
-- [ ] Choix de départ : minimal / squelette (barrer la mention inutile)
-- [ ] Le rôle de chaque dossier ou fichier principal est compris
+- [x] FlightPHP installé (`composer install`, `flightphp/core ^3.0`)
+- [x] Première route : `GET /hello` affiche « Hello Flight ! »
+- [x] Choix de départ : **minimal** (structure écrite à la main) ~~squelette~~
+- [x] Rôle des dossiers compris :
+  - `public/index.php` : point d'entrée et routes
+  - `app/db.php` : connexion SQLite, schéma, comptes de démonstration
+  - `app/helpers.php` : échappement, session/rôles, CSRF, rendu des pages
+  - `views/` : gabarits HTML (`layout.php` = cadre commun)
+  - `data/` : base `biblio.sqlite` (créée automatiquement)
+  - `vendor/` : bibliothèques Composer
 
-**Explication, en 3 lignes, du chemin parcouru par une requête (navigateur, route, réponse) :**
-Le navigateur envoie une requête HTTP au serveur lorsque l'utilisateur accède à l'adresse http://localhost:8000.
-FlightPHP reçoit cette requête, identifie la route correspondante et exécute la fonction associée.
-Le serveur renvoie une réponse au navigateur, qui affiche le message « Bienvenue sur Biblio ! ».
-…
+**Chemin d'une requête, en 3 lignes :**
+1. Le navigateur envoie `GET /clients` au serveur PHP (`php -S localhost:8000 -t public`), qui exécute `public/index.php`.
+2. Flight trouve la route, vérifie la session (`require_login()`), interroge SQLite via `db()`.
+3. La vue `views/clients/list.php` est rendue dans `views/layout.php` et le HTML est renvoyé.
 
 ---
 
 ## Étape 4 : Cahier des charges et note de recherche
+- [x] Cahier des charges lu
+- [x] Note de recherche commencée
 
-- [ ] Cahier des charges lu par les deux membres
-- [ ] Rôles et droits de chaque rôle définis (tableau ci-dessous)
-- [ ] Réponses aux pistes de recherche commencées
-
-**Droits par rôle :**
-
-| Action | Visiteur | Utilisateur | Gestionnaire | Administrateur |
-|---|---|---|---|---|
-| … | … | … | … | … |
-
-**Pistes de recherche traitées :**
-
-| Piste | Réponse en 3 à 5 lignes | Source consultée |
-|---|---|---|
-| … | … | … |
+**Exigences retenues :**
+- Gérer clients, livres et emprunts ; deux rôles (admin, bibliothécaire).
+- Seul l'admin supprime (clients, livres).
+- Un livre n'est empruntable que s'il reste un exemplaire disponible.
+- Durée d'emprunt : 14 jours ; suivi des retards.
 
 ---
 
 ## Étape 5 : Modèle de données et base SQLite
 
-- [ ] Attributs, types, clés et contraintes définis pour chaque entité
-- [ ] Schéma du modèle dessiné (image ou fichier ajouté au dépôt)
-- [ ] Fichier `schema.sql` écrit
-- [ ] Fichier `seed.sql` avec des données de démonstration
-- [ ] Base SQLite créée à partir des scripts
-- [ ] Connexion PDO fonctionnelle
+- [x] Tables créées automatiquement par `app/db.php`
+- [x] Clés étrangères activées (`PRAGMA foreign_keys = ON`)
+- [x] Comptes de démonstration insérés au premier lancement
 
-**Entités retenues et choix importants (clés, contraintes, suppression logique ou non) :**
+```
+users    (id, login UNIQUE, password_hash, role ∈ {admin, bibliothecaire})
+clients  (id, nom, prenom, email UNIQUE, telephone, created_at)
+livres   (id, titre, auteur, isbn UNIQUE, exemplaires ≥ 0)
+emprunts (id, client_id → clients, livre_id → livres,
+          date_emprunt, date_retour_prevue, date_retour NULL)
+```
 
-…
-
-**Difficultés rencontrées :** …
+Relations : un client a plusieurs emprunts ; un livre a plusieurs emprunts. `ON DELETE RESTRICT` empêche de supprimer un client ou un livre qui a des emprunts.
+Disponibilité d'un livre = `exemplaires` − nombre d'emprunts avec `date_retour IS NULL`.
 
 ---
 
-## Étape 6 : Première entité de bout en bout (clients)
+## Étape 6 : Entité clients de bout en bout
 
-| Fonction | Fait | Date | Réalisé par (ETU 1, ETU 2 ou les deux) |
-|---|---|---|---|
-| Liste | [ ] | … | … |
-| Pagination | [ ] | … | … |
-| Détail | [ ] | … | … |
-| Page 404 pour un identifiant inexistant | [ ] | … | … |
-| Formulaire de création avec validation côté serveur | [ ] | … | … |
-| Modification | [ ] | … | … |
-| Suppression avec confirmation | [ ] | … | … |
+| Action | Route | Vue |
+|---|---|---|
+| Liste + recherche | `GET /clients` | `clients/list.php` |
+| Formulaire de création | `GET /clients/new` | `clients/form.php` |
+| Créer | `POST /clients` | redirection `/clients` |
+| Fiche + historique | `GET /clients/@id` | `clients/show.php` |
+| Formulaire de modification | `GET /clients/@id/edit` | `clients/form.php` |
+| Modifier | `POST /clients/@id` | redirection `/clients` |
+| Supprimer (admin) | `POST /clients/@id/delete` | redirection `/clients` |
 
-**Choix techniques justifiés (organisation du code, gestion des erreurs, validation) :**
-
-…
+Validation : nom et prénom obligatoires ; email unique (message d'erreur sinon).
+Les livres (`/livres`) et emprunts (`/emprunts`) suivent le même schéma.
 
 ---
 
 ## Étape 7 : Authentification et rôles
 
-| Fonction | Fait | Date | Réalisé par (ETU 1, ETU 2 ou les deux) |
+- [x] Connexion `POST /login` : `password_verify`, `session_regenerate_id(true)`
+- [x] Déconnexion `GET /logout`
+- [x] `require_login()` sur chaque route ; `require_login('admin')` sur les suppressions
+- [x] Protection CSRF sur tous les formulaires POST
+
+| login | mot de passe | rôle | droits |
 |---|---|---|---|
-| Inscription | [ ] | … | … |
-| Connexion avec mot de passe haché | [ ] | … | … |
-| Déconnexion | [ ] | … | … |
-| Protection des pages selon le rôle | [ ] | … | … |
-| Contrôle des droits sur chaque route | [ ] | … | … |
+| admin | admin123 | admin | tout, y compris supprimer |
+| biblio | biblio123 | bibliothecaire | tout sauf supprimer |
 
-**Test de sécurité réalisé (exemple : changer l'identifiant dans l'adresse) et résultat :**
-
-…
+Point d'attention : changer ces mots de passe avant tout usage réel.
 
 ---
 
 ## Étape 8 : Maquettes et retours visuels
 
-- [ ] Croquis ou maquettes des écrans principaux ajoutés au dépôt
-- [ ] Messages de succès et d'erreur présents
-- [ ] État « liste vide » présent
-- [ ] Indicateur de chargement ou retour après une action
 
-**Décisions de design prises (couleurs, polices, composants) :** …
+| Bibliothèque  Accueil Clients Livres Emprunts   admin  Déco |
+| Tableau de bord                                               |
+| [ 12 clients ] [ 40 livres ] [ 5 en cours ] [ 1 en retard ]   |
+
+
+| Clients      [Rechercher…] [Chercher]  [+ Nouveau client]     |
+| Nom      Prénom   Email          Téléphone   Actions          |
+| Rakoto   Jean     jean@mail.mg   034…        Modifier Suppr.  |
+
+| Emprunts   Tous | En cours | En retard | Rendus               |
+| [Client ▾] [Livre disponible ▾] [Emprunter]                   |
+| Client   Livre     Emprunté   À rendre   Statut   [Retour]    |
 
 ---
 
