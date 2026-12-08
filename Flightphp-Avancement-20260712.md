@@ -11,9 +11,9 @@
 | ETU 1 (numéro étudiant du membre 1) | 4165 |
 | Membre 2 (nom, prénom) |Herizoleo|
 | ETU 2 (numéro étudiant du membre 2) | 4341 |
-| Contexte choisi (gargote, papeterie, autre) | … |
-| Nom du projet | … |
-| Adresse du dépôt Git | … |
+| Contexte choisi (gargote, papeterie, autre) |Gestion Bibliotheque|
+| Nom du projet | gest-bibliotheque|
+| Adresse du dépôt Git |https://github.com/Randi-Nandrianina/gest-bibliotheque.git|
 
 **Légende des statuts :** `À faire` · `En cours` · `Terminé` · `Bloqué`
 
@@ -23,10 +23,10 @@
 
 | # | Étape | Statut | Date de fin |
 |---|---|---|---|
-| 1 | Organisation du binôme | À faire | … |
-| 2 | Environnement installé | À faire | … |
-| 3 | Premier « Hello » avec Flight | À faire | … |
-| 4 | Cahier des charges lu et note de recherche commencée | À faire | … |
+| 1 | Organisation du binôme | En cours| … |
+| 2 | Environnement installé | Terminé| … |
+| 3 | Premier « Hello » avec Flight | Terminé| … |
+| 4 | Cahier des charges lu et note de recherche commencée | En cours| … |
 | 5 | Modèle de données et base SQLite | À faire | … |
 | 6 | Première entité de bout en bout (clients) | À faire | … |
 | 7 | Authentification et rôles | À faire | … |
@@ -37,12 +37,15 @@
 
 ## Étape 1 : Organisation du binôme
 
-- [ ] Contexte et nom du projet choisis
-- [ ] Dépôt Git partagé créé, les deux membres y ont accès
-- [ ] `.gitignore` en place (au minimum `vendor/`)
+- [x] Contexte et nom du projet choisis
+- [X] Dépôt Git partagé créé, les deux membres y ont accès
+- [x] `.gitignore` en place (au minimum `vendor/`)
 - [ ] Règles de travail écrites (branches, messages de commit)
 
-**Répartition du travail pour cette étape :** …
+**Répartition du travail pour cette étape :**
+- ETU 4341 : préparation de la structure du projet, configuration de l'environnement de développement et installation de FlightPHP.
+- ETU 4165 : organisation du dépôt GitHub, préparation de la documentation et définition des fonctionnalités.
+- Les deux membres : choix du contexte de gestion de bibliothèque, choix du nom Biblio, rédaction du cahier des charges, définition des règles de travail et répartition des tâches.
 
 **Difficultés rencontrées :** …
 
@@ -50,24 +53,27 @@
 
 ## Étape 2 : Environnement
 
-- [ ] PHP installé (version : …)
-- [ ] Composer installé (version : …)
-- [ ] Extension `pdo_sqlite` présente (vérifiée avec `php -m`)
-- [ ] Environnement identique ou comparable chez les deux membres
+- [x] PHP installé (version : 8.5)
+- [x] Composer installé (version :2.9.5)
+- [x] Extension `pdo_sqlite` présente (vérifiée avec `php -m`)
+- [x] Environnement identique ou comparable chez les deux membres
 
-**Difficultés rencontrées et solutions trouvées :** …
+**Difficultés rencontrées et solutions trouvées :**
+Aucune difficulté rencontrées car tous les outils et prérequis nécessaires étaient déjà installés et configurés sur les ordinateurs des deux membres.
 
 ---
 
 ## Étape 3 : Premier « Hello » avec Flight
 
-- [ ] FlightPHP installé
-- [ ] Une première route répond dans le navigateur
+- [x] FlightPHP installé
+- [x] Une première route répond dans le navigateur
 - [ ] Choix de départ : minimal / squelette (barrer la mention inutile)
 - [ ] Le rôle de chaque dossier ou fichier principal est compris
 
 **Explication, en 3 lignes, du chemin parcouru par une requête (navigateur, route, réponse) :**
-
+Le navigateur envoie une requête HTTP au serveur lorsque l'utilisateur accède à l'adresse http://localhost:8000.
+FlightPHP reçoit cette requête, identifie la route correspondante et exécute la fonction associée.
+Le serveur renvoie une réponse au navigateur, qui affiche le message « Bienvenue sur Biblio ! ».
 …
 
 ---
