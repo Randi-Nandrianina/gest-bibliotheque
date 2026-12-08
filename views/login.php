@@ -5,6 +5,6 @@
   <input type="hidden" name="csrf" value="<?= e(csrf_token()) ?>">
   <label>Identifiant <input name="login" required autofocus></label>
   <label>Mot de passe <input type="password" name="password" required></label>
-  <p><button>Se connecter</button></p>
+  <p><button>Se connecter</button> <a href="/register">Créer un compte</a></p>
  </form>
 </div>

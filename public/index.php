@@ -1,8 +1,10 @@
 <?php
+$GLOBALS['t0'] = microtime(true);   // pour afficher le temps de génération en pied de page
 require __DIR__ . '/../vendor/autoload.php';
 require __DIR__ . '/../app/db.php';
 require __DIR__ . '/../app/helpers.php';
 
+session_set_cookie_params(['httponly' => true, 'samesite' => 'Lax']);
 session_start();
 Flight::set('flight.views.path', __DIR__ . '/../views');
 
@@ -40,6 +42,34 @@ Flight::route('POST /login', function () {
     }
 });
 Flight::route('GET /logout', function () { session_destroy(); Flight::redirect('/login'); });
+
+Flight::route('GET /register', fn() => page('register', ['erreur' => null, 'login' => ''], 'Inscription'));
+Flight::route('POST /register', function () {
+    check_csrf();
+    $d = Flight::request()->data;
+    $login = trim((string)$d->login);
+    $pw = (string)$d->password;
+    $erreur = null;
+    if (!preg_match('/^[A-Za-z0-9_.-]{3,30}$/', $login)) {
+        $erreur = 'Identifiant : 3 à 30 caractères (lettres, chiffres, _ . -).';
+    } elseif (strlen($pw) < 8) {
+        $erreur = 'Mot de passe : 8 caractères minimum.';
+    } elseif ($pw !== (string)$d->password2) {
+        $erreur = 'Les deux mots de passe sont différents.';
+    } else {
+        try {   // un nouvel inscrit a toujours le rôle le plus faible (utilisateur)
+            db()->prepare('INSERT INTO users (login, password_hash, role) VALUES (?,?,?)')
+                ->execute([$login, password_hash($pw, PASSWORD_DEFAULT), 'bibliothecaire']);
+            $id = (int)db()->lastInsertId();
+            session_regenerate_id(true);
+            $_SESSION['user'] = ['id' => $id, 'login' => $login, 'role' => 'bibliothecaire'];
+            return Flight::redirect('/');
+        } catch (PDOException $ex) {
+            $erreur = 'Cet identifiant est déjà pris.';
+        }
+    }
+    page('register', ['erreur' => $erreur, 'login' => $login], 'Inscription');
+});
 
 // ---------- Clients (CRUD complet) ----------
 Flight::route('GET /clients', function () {
@@ -103,7 +133,7 @@ Flight::route('POST /clients/@id/delete', function ($id) {
     try {
         db()->prepare('DELETE FROM clients WHERE id = ?')->execute([$id]);
     } catch (PDOException $e) {
-        Flight::halt(409, 'Suppression impossible : ce client a des emprunts.');
+        Flight::halt(409, 'Suppression impossible : ce client a des emprunts ou des commandes.');
     }
     Flight::redirect('/clients');
 });
@@ -226,5 +256,8 @@ Flight::route('POST /emprunts/@id/retour', function ($id) {
     db()->prepare("UPDATE emprunts SET date_retour = date('now') WHERE id = ? AND date_retour IS NULL")->execute([$id]);
     Flight::redirect('/emprunts');
 });
+
+require __DIR__ . '/../app/routes_catalogue.php';   // catégories + produits
+require __DIR__ . '/../app/routes_commandes.php';   // commandes + lignes
 
 Flight::start();

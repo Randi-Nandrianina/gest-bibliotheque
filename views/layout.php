@@ -15,15 +15,32 @@
  button,.btn{background:var(--accent);color:#fff;border:0;border-radius:4px;padding:.45rem .9rem;cursor:pointer;text-decoration:none;display:inline-block}
  .danger{background:#a33} .err{color:#c33} label{display:block;margin-top:.5rem}
  .stats{display:flex;gap:1rem} .stats .card{flex:1;text-align:center;font-size:1.6rem}
+ .filters{display:flex;gap:.5rem;flex-wrap:wrap;align-items:center;margin-bottom:1rem}
+ th a{color:inherit;text-decoration:none} .pager{text-align:center} .muted{opacity:.7}
+ .badge{font-size:.8rem;padding:.15rem .5rem;border-radius:99px;border:1px solid var(--line)}
+ .st-draft{background:#8884} .st-validated{background:#27a4} .st-delivered{background:#2a24} .st-cancelled{background:#a334}
+ footer{max-width:960px;margin:0 auto 1.5rem;padding:0 1rem;font-size:.8rem;opacity:.6}
 </style></head><body>
 <nav>
  <strong style="color:#fff">📚 Bibliothèque</strong>
  <?php if (user()): ?>
-  <a href="/">Accueil</a><a href="/clients">Clients</a><a href="/livres">Livres</a><a href="/emprunts">Emprunts</a>
+  <a href="/">Accueil</a><a href="/clients">Clients</a><a href="/livres">Livres</a><a href="/emprunts">Emprunts</a><a href="/produits">Produits</a><a href="/categories">Catégories</a><a href="/commandes">Commandes</a>
   <span class="sp"></span>
   <span style="color:#fff"><?= e(user()['login']) ?> (<?= e(user()['role']) ?>)</span>
   <a href="/logout">Déconnexion</a>
  <?php endif; ?>
 </nav>
 <main><?= $body ?></main>
+<footer>Page générée en <?= (int)round((microtime(true) - ($GLOBALS['t0'] ?? microtime(true))) * 1000) ?> ms</footer>
+<script>
+// Recherche « en direct » : le formulaire GET est envoyé 400 ms après la dernière frappe,
+// ou tout de suite quand on change une liste déroulante / une date.
+document.querySelectorAll('form[data-live]').forEach(function (f) {
+  f.querySelectorAll('input[type=search]').forEach(function (i) {
+    var t; i.addEventListener('input', function () { clearTimeout(t); t = setTimeout(function () { f.requestSubmit(); }, 400); });
+    if (i.value) { var v = i.value; i.focus(); i.value = ''; i.value = v; }   // remet le curseur à la fin après rechargement
+  });
+  f.querySelectorAll('select, input[type=date]').forEach(function (s) { s.addEventListener('change', function () { f.requestSubmit(); }); });
+});
+</script>
 </body></html>
