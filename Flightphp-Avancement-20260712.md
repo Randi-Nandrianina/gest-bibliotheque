@@ -100,18 +100,37 @@ Le serveur renvoie une réponse au navigateur, qui affiche le message « Bienven
 
 ## Étape 5 : Modèle de données et base SQLite
 
-- [ ] Attributs, types, clés et contraintes définis pour chaque entité
+- [x] Attributs, types, clés et contraintes définis pour chaque entité
 - [ ] Schéma du modèle dessiné (image ou fichier ajouté au dépôt)
-- [ ] Fichier `schema.sql` écrit
-- [ ] Fichier `seed.sql` avec des données de démonstration
-- [ ] Base SQLite créée à partir des scripts
-- [ ] Connexion PDO fonctionnelle
+- [x] Fichier `schema.sql` écrit
+- [x] Fichier `seed.sql` avec des données de démonstration
+- [x] Base SQLite créée à partir des scripts
+- [x] Connexion PDO fonctionnelle
 
 **Entités retenues et choix importants (clés, contraintes, suppression logique ou non) :**
+Pour notre application de gestion de bibliothèque Biblio, nous avons retenu huit entités principales :
 
-…
+| Entité | Description |
+|---|---|
+| `clients` | Gestion des informations des adhérents de la bibliothèque. |
+| `livres` | Gestion des informations bibliographiques des livres. |
+| `auteurs` | Gestion des auteurs associés aux livres. |
+| `categories` | Classification des livres par domaine. |
+| `exemplaires` | Gestion des différentes copies physiques d'un livre. |
+| `emprunts` | Gestion des demandes, des emprunts et des retours. |
+| `utilisateurs` | Gestion des comptes et des informations de connexion. |
+| `roles` | Gestion des différents niveaux d'autorisation. |…
 
-**Difficultés rencontrées :** …
+| Fichier | Rôle |
+|---|---|
+| `database/schema.sql` | Création des tables, des relations et des contraintes. |
+| `database/seed.sql` | Insertion des données de démonstration. |
+| `database/init.php` | Automatisation de la création et de l'initialisation de la base. |
+| `database/biblio.sqlite` | Fichier contenant la base de données SQLite. |
+| `app/config/database.php` | Configuration de la connexion PDO. |
+
+**Difficultés rencontrées :**
+Aucune difficulté technique majeure n'a été rencontrée lors de cette étape.
 
 ---
 

@@ -1,2 +1,7 @@
 vendor/
 data/*.sqlite
+database/*.sqlite
+*.sqlite3
+*.db
+.env
+.vscode/
