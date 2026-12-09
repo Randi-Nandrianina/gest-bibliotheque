@@ -13,7 +13,30 @@
 <body>
 
 <main class="container">
+<div class="user-bar">
 
+    <div>
+        Bienvenue,
+        <strong>
+            <?= htmlspecialchars($_SESSION['user']['nom']) ?>
+        </strong>
+
+        (<?= htmlspecialchars($_SESSION['user']['role']) ?>)
+    </div>
+
+    <form method="POST" action="/logout">
+
+        <input type="hidden"
+               name="csrf_token"
+               value="<?= htmlspecialchars($_SESSION['csrf_token']) ?>">
+
+        <button type="submit" class="btn-danger">
+            Déconnexion
+        </button>
+
+    </form>
+
+</div>
     <h1>Gestion des adhérents</h1>
 
     <p>Nombre total d'adhérents : <?= $totalClients ?></p>
