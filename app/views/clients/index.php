@@ -1,158 +1,132 @@
 
 <!DOCTYPE html>
 <html lang="fr">
-
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport"
-          content="width=device-width, initial-scale=1.0">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-    <title>Biblio - Adhérents</title>
+    <title><?= htmlspecialchars($titre) ?> - Biblio</title>
 
     <link rel="stylesheet" href="/assets/css/style.css">
 </head>
 
 <body>
 
-    <header class="navbar">
-        <a href="/" class="logo">BIBLIO</a>
+<main class="container">
 
-        <nav>
-            <a href="/">Accueil</a>
-            <a href="/clients">Adhérents</a>
-        </nav>
-    </header>
+    <h1>Gestion des adhérents</h1>
 
-    <main class="container">
+    <p>Nombre total d'adhérents : <?= $totalClients ?></p>
 
-        <div class="page-header">
-            <div>
-                <h1>Gestion des adhérents</h1>
-
-                <p class="subtitle">
-                    Consultez les adhérents de la bibliothèque.
-                </p>
-            </div>
+    <?php if (!empty($message)): ?>
+        <div class="alert-success">
+            <?= htmlspecialchars($message) ?>
         </div>
+    <?php endif; ?>
 
-        <div class="stat-card">
-            <p>Total des adhérents actifs</p>
+    <div class="toolbar">
+        <a href="/clients/create" class="btn">
+            + Ajouter un adhérent
+        </a>
+    </div>
 
-            <strong><?= $totalClients ?></strong>
-        </div>
+    <div class="table-wrapper">
+        <table>
+            <thead>
+                <tr>
+                    <th>ID</th>
+                    <th>Nom</th>
+                    <th>Prénom</th>
+                    <th>Email</th>
+                    <th>Téléphone</th>
+                    <th>Actions</th>
+                </tr>
+            </thead>
 
-        <div class="table-container">
+            <tbody>
 
             <?php if (empty($clients)): ?>
 
-                <div class="empty-state">
-                    Aucun adhérent enregistré.
-                </div>
+                <tr>
+                    <td colspan="6">Aucun adhérent trouvé.</td>
+                </tr>
 
             <?php else: ?>
 
-                <table>
+                <?php foreach ($clients as $client): ?>
 
-                    <thead>
-                        <tr>
-                            <th>ID</th>
-                            <th>Nom</th>
-                            <th>Prénom</th>
-                            <th>Email</th>
-                            <th>Téléphone</th>
-                            <th>Statut</th>
-                            <th>Actions</th>
-                        </tr>
-                    </thead>
+                    <tr>
+                        <td><?= (int) $client['id'] ?></td>
 
-                    <tbody>
+                        <td><?= htmlspecialchars($client['nom']) ?></td>
 
-                        <?php foreach ($clients as $client): ?>
+                        <td><?= htmlspecialchars($client['prenom']) ?></td>
 
-                            <tr>
-                                <td>
-                                    <?= (int) $client['id'] ?>
-                                </td>
+                        <td><?= htmlspecialchars($client['email']) ?></td>
 
-                                <td>
-                                    <?= htmlspecialchars($client['nom'], ENT_QUOTES, 'UTF-8') ?>
-                                </td>
+                        <td><?= htmlspecialchars($client['telephone'] ?? '') ?></td>
 
-                                <td>
-                                    <?= htmlspecialchars($client['prenom'], ENT_QUOTES, 'UTF-8') ?>
-                                </td>
+                        <td>
+                            <div class="actions">
 
-                                <td>
-                                    <?= htmlspecialchars($client['email'], ENT_QUOTES, 'UTF-8') ?>
-                                </td>
+                                <a class="btn-secondary"
+                                   href="/clients/<?= (int) $client['id'] ?>">
+                                    Voir
+                                </a>
 
-                                <td>
-                                    <?= htmlspecialchars($client['telephone'] ?? '', ENT_QUOTES, 'UTF-8') ?>
-                                </td>
+                                <a class="btn-edit"
+                                   href="/clients/<?= (int) $client['id'] ?>/edit">
+                                    Modifier
+                                </a>
 
-                                <td>
-                                    <span class="status">
-                                        Actif
-                                    </span>
-                                </td>
+                                <form method="POST"
+                                      action="/clients/<?= (int) $client['id'] ?>/delete"
+                                      onsubmit="return confirm('Supprimer cet adhérent ?');">
 
-                                <td>
-                                    <a class="btn"
-                                       href="/clients/<?= (int) $client['id'] ?>">
-                                        Voir
-                                    </a>
-                                </td>
-                            </tr>
+                                    <input type="hidden"
+                                           name="csrf_token"
+                                           value="<?= htmlspecialchars($csrf) ?>">
 
-                        <?php endforeach; ?>
+                                    <button type="submit"
+                                            class="btn-danger">
+                                        Supprimer
+                                    </button>
 
-                    </tbody>
+                                </form>
 
-                </table>
+                            </div>
+                        </td>
+                    </tr>
+
+                <?php endforeach; ?>
 
             <?php endif; ?>
 
-        </div>
+            </tbody>
+        </table>
+    </div>
 
-        <?php if ($totalPages > 1): ?>
+    <div class="pagination">
 
-            <div class="pagination">
-
-                <?php if ($page > 1): ?>
-
-                    <a href="/clients?page=<?= $page - 1 ?>">
-                        Précédent
-                    </a>
-
-                <?php endif; ?>
-
-                <?php for ($i = 1; $i <= $totalPages; $i++): ?>
-
-                    <a href="/clients?page=<?= $i ?>"
-                       class="<?= $i === $page ? 'active' : '' ?>">
-                        <?= $i ?>
-                    </a>
-
-                <?php endfor; ?>
-
-                <?php if ($page < $totalPages): ?>
-
-                    <a href="/clients?page=<?= $page + 1 ?>">
-                        Suivant
-                    </a>
-
-                <?php endif; ?>
-
-            </div>
-
+        <?php if ($page > 1): ?>
+            <a href="/clients?page=<?= $page - 1 ?>">
+                Précédent
+            </a>
         <?php endif; ?>
 
-    </main>
+        <span>Page <?= $page ?> sur <?= $totalPages ?></span>
 
-    <footer>
-        Biblio - Application de gestion de bibliothèque
-    </footer>
+        <?php if ($page < $totalPages): ?>
+            <a href="/clients?page=<?= $page + 1 ?>">
+                Suivant
+            </a>
+        <?php endif; ?>
+
+    </div>
+
+    <a href="/">Retour à l'accueil</a>
+
+</main>
 
 </body>
-
 </html>

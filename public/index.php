@@ -1,10 +1,9 @@
-
 <?php
+
+session_start();
 
 require_once __DIR__ . '/../vendor/autoload.php';
 
-\Flight::route('GET /', function () {
-    echo 'Bienvenue sur Biblio !';
-});
+require_once __DIR__ . '/../app/routes/web.php';
 
 \Flight::start();
